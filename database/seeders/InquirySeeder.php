@@ -17,6 +17,14 @@ class InquirySeeder extends Seeder
      */
     public function run(): void
     {
+        // References are generated from a per-year sequence, so re-running this
+        // seeder over existing demo inquiries would collide. Treat it as done.
+        if (Inquiry::query()->exists()) {
+            $this->command?->info('Inquiries already present — skipping demo inquiries.');
+
+            return;
+        }
+
         $categories = Category::query()->pluck('id')->all();
         $fabricIds = Fabric::query()->pluck('id')->all();
 

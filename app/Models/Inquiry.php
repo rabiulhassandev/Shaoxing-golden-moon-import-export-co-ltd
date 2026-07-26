@@ -70,6 +70,23 @@ class Inquiry extends Model
     }
 
     /**
+     * Stamps the moment an inquiry first stops being untouched, so response
+     * time can be measured without the admin having to set it by hand.
+     */
+    protected static function booted(): void
+    {
+        static::updating(function (self $inquiry): void {
+            // getRawOriginal avoids the enum cast, so this compares like with like.
+            $movedOffPending = $inquiry->isDirty('status')
+                && $inquiry->getRawOriginal('status') === InquiryStatus::Pending->value;
+
+            if ($movedOffPending && $inquiry->handled_at === null) {
+                $inquiry->handled_at = now();
+            }
+        });
+    }
+
+    /**
      * Sequential, human-quotable reference, e.g. INQ-2026-000042.
      */
     public static function nextReference(): string
