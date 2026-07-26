@@ -14,7 +14,10 @@
     $variants = [
         // Gold fill uses navy text: white on gold-500 fails contrast.
         'primary' => 'bg-gold-500 text-navy-950 hover:bg-gold-300',
+        // Outlined for dark backgrounds.
         'secondary' => 'border border-gold-500 text-gold-300 hover:bg-gold-500 hover:text-navy-950',
+        // Outlined for light backgrounds.
+        'outline' => 'border border-gold-500 text-gold-700 hover:bg-gold-500 hover:text-navy-950',
         'light' => 'bg-white text-navy-900 hover:bg-cream-100',
     ];
 

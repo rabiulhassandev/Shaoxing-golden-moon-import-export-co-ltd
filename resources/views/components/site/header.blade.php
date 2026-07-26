@@ -26,7 +26,7 @@
             <x-site.logo-mark class="h-10 w-10 shrink-0 text-gold-500" />
 
             <span class="font-serif text-sm leading-tight font-semibold text-white">
-                Shaoxing Golden Moon
+                {{ $settings->company_name ?? config('app.name') }}
                 <span class="block text-[0.7rem] font-normal tracking-wide text-gold-300">
                     Import &amp; Export Co., Ltd.
                 </span>
@@ -88,6 +88,8 @@
                     <path d="m13.5 13.5 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                 </svg>
             </a>
+
+            <livewire:quote-basket-badge />
 
             <x-ui.button :href="route('contact')" size="sm" class="hidden lg:inline-flex">
                 Request a Quote

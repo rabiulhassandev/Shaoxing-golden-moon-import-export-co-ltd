@@ -1,5 +1,7 @@
 <?php
 
+// Pages that render without any seeded data. Detail pages need a record, so
+// they are covered by FabricDetailTest instead.
 test('public marketing pages render successfully', function (string $url) {
     $this->get($url)->assertSuccessful();
 })->with([
@@ -10,9 +12,7 @@ test('public marketing pages render successfully', function (string $url) {
     'contact' => fn () => route('contact', absolute: false),
     'inquiry thanks' => fn () => route('inquiry.thanks', absolute: false),
     'fabric index' => fn () => route('fabrics.index', absolute: false),
-    'fabric detail' => fn () => route('fabrics.show', ['fabric' => 'premium-gold-brocade'], absolute: false),
     'news index' => fn () => route('news.index', absolute: false),
-    'news detail' => fn () => route('news.show', ['post' => 'mill-capability-update'], absolute: false),
 ]);
 
 test('every page exposes the shared header and footer', function () {

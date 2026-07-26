@@ -16,13 +16,22 @@
 @endphp
 
 <article {{ $attributes->class(['group flex flex-col border transition-colors hover:border-gold-500', $shell]) }}>
-    <a href="{{ $href }}" class="relative block aspect-4/3 overflow-hidden bg-navy-950/10" tabindex="-1" aria-hidden="true">
-        @if ($image)
-            <img src="{{ $image }}" alt=""
-                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                 loading="lazy">
-        @endif
-    </a>
+    <div class="relative aspect-4/3 overflow-hidden bg-navy-950/10">
+        <a href="{{ $href }}" class="block h-full w-full" tabindex="-1" aria-hidden="true">
+            @if ($image)
+                <img src="{{ $image }}" alt=""
+                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                     loading="lazy">
+            @endif
+        </a>
+
+        @isset($overlay)
+            {{-- Revealed on hover, and on keyboard focus so it stays reachable. --}}
+            <div class="absolute inset-0 flex items-center justify-center bg-navy-950/55 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                {{ $overlay }}
+            </div>
+        @endisset
+    </div>
 
     <div class="flex flex-1 flex-col gap-3 p-4">
         <div class="flex-1">

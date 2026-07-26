@@ -17,6 +17,13 @@
                 requirements and contact you within 24 business hours.
             </p>
 
+            @if (session('inquiry_reference'))
+                <p class="mt-6 inline-block border border-gold-500/40 bg-navy-800 px-5 py-3 text-sm text-white/85">
+                    Your reference:
+                    <span class="font-semibold tracking-wide text-gold-300">{{ session('inquiry_reference') }}</span>
+                </p>
+            @endif
+
             <div class="mt-10 flex flex-wrap justify-center gap-4">
                 <x-ui.button :href="route('fabrics.index')">Browse Our Catalog</x-ui.button>
                 <x-ui.button :href="route('quality')" variant="secondary">View Quality Standards</x-ui.button>

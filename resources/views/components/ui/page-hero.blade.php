@@ -9,7 +9,7 @@
     @if ($image)
         <img src="{{ $image }}" alt=""
              class="absolute inset-0 h-full w-full object-cover opacity-25" aria-hidden="true">
-        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 to-navy-900" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-linear-to-b from-navy-950/70 to-navy-900" aria-hidden="true"></div>
     @endif
 
     <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
